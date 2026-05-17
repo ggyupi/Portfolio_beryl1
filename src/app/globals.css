@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  /* Earthy Theme - Light Mode */
+  --background: #E5EDD8; /* White */
+  --background-mid: #C8DEB4; /* Light green gradient mid */
+  --background-end: #9DC88D; /* Light green gradient end */
+  --foreground: #164A41; /* Deep green for text */
+  --primary: #F1B24A;    /* Yellow/Orange */
+  --secondary: #4D774E;  /* Medium green */
+  --accent: #9DC88D;     /* Light green */
+  --muted: #4D774E;      /* Muted text using medium green */
+  --border: #9DC88D;     /* Border using light green */
+}
+
+.dark {
+  /* Earthy Theme - Dark Mode */
+  --background: #164A41; /* Deep green */
+  --background-mid: #2D6147; /* Medium green gradient mid */
+  --background-end: #4D774E; /* Medium green gradient end */
+  --foreground: #FFFFFF; /* White text */
+  --primary: #F1B24A;    /* Yellow/Orange */
+  --secondary: #4D774E;  /* Medium green */
+  --accent: #9DC88D;     /* Light green */
+  --muted: #9DC88D;      /* Muted text using light green */
+  --border: #4D774E;     /* Border using medium green */
 }
 
 body {
-  background: var(--background);
+min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(241, 178, 74, 0.08),
+      transparent 20%
+    ),
+    linear-gradient(
+      110deg,
+      var(--background) 0%,
+      var(--background-mid) 45%,
+      var(--background-end) 100%
+    );
+
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+  font-family: var(--font-sans);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Minimalist scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--secondary);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+::selection {
+  background: var(--primary);
+  color: #164A41;
 }
